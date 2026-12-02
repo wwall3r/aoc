@@ -151,7 +151,9 @@ part2 :: proc(input: string) {
 	first, _ := strings.substring_to(ORDER, 1)
 	rest, _ := strings.substring_from(ORDER, 1)
 	rest_reversed := strings.reverse(rest)
+	defer delete(rest_reversed)
 	best := strings.concatenate({first, rest_reversed})
+	defer delete(best)
 
 	runtime := time.since(start)
 	log.info("Parsed in", runtime)
