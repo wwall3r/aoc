@@ -130,6 +130,7 @@ part1 :: proc(input: string) {
 
 	runtime := time.since(start)
 	log.info("Parsed in", runtime)
+	start = time.now()
 
 	slice.sort_by(entries, proc(i, j: IDCountEntry) -> bool {
 		return i.count > j.count
@@ -148,6 +149,7 @@ part2 :: proc(input: string) {
 
 	runtime := time.since(start)
 	log.info("Parsed in", runtime)
+	start = time.now()
 
 	slice.sort_by(entries, proc(i, j: IDCountEntry) -> bool {
 		return i.count < j.count

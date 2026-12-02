@@ -103,6 +103,7 @@ part1 :: proc(input: string) {
 
 	runtime := time.since(start)
 	log.info("Parsed in", runtime)
+	start = time.now()
 
 	total := compute_distance(input_runes)
 
@@ -138,7 +139,13 @@ compute_distance :: proc(input: []rune) -> int {
 part2 :: proc(input: string) {
 	start := time.now()
 
-	// ORDER walked backwards from r
+	input := strings.trim_space(input)
+
+	order_length := len(ORDER)
+	input_runes := utf8.string_to_runes(input)
+	defer delete(input_runes)
+
+	// best order here is ORDER walked backwards from r
 	// aka if you're out of moves to the same waypoint (a full loop of 6), then the
 	// next furthest jump is the one behind you
 	first, _ := strings.substring_to(ORDER, 1)
@@ -146,18 +153,9 @@ part2 :: proc(input: string) {
 	rest_reversed := strings.reverse(rest)
 	best := strings.concatenate({first, rest_reversed})
 
-	rune_count := make(map[rune]int)
-	defer delete(rune_count)
-	input := strings.trim_space(input)
-	waypoints_length := len(input)
-
 	runtime := time.since(start)
 	log.info("Parsed in", runtime)
-
 	start = time.now()
-	order_length := len(ORDER)
-	input_runes := utf8.string_to_runes(input)
-	defer delete(input_runes)
 
 	// sort all moves by best move order
 
