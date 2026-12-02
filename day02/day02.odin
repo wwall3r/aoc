@@ -122,7 +122,7 @@ compute_distance :: proc(input: []rune) -> int {
 		next_position = strings.index_rune(ORDER, waypoint)
 
 		if next_position <= position {
-			next_position += 6
+			next_position += order_length
 		}
 
 		distance = next_position - position
